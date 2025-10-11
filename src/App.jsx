@@ -1,5 +1,6 @@
 import React from "react";
 import Signin from "./components/Signin";
+import Signup from "./components/signup";
 
 const App = () => {
 	const handleSignIn = ({ email, password }) => {
@@ -7,7 +8,12 @@ const App = () => {
 		console.log("Пароль:", password);
 	};
 
-	return <Signin onSubmit={handleSignIn} />;
+	const handleSignUp = (props) => {
+		console.log(props);
 	};
+
+	//return <Signin onSubmit={handleSignIn} />;
+	return <Signup onSubmit={handleSignUp} />;
+};
 
 export default App;
