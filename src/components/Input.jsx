@@ -75,7 +75,7 @@ function Input(props) {
 			borderRadius: borderRadius,
 			padding: currentSize.padding,
 			display: "flex",
-			border: `2px solid ${isFocused ? "#228be6" : "#ccc"}`,
+			border: `1px solid ${isFocused ? "#228be6" : "#ccc"}`,
 		},
 		filled: {
 			border: "1px solid #ccc",
@@ -85,7 +85,7 @@ function Input(props) {
 			borderRadius: borderRadius,
 			padding: currentSize.padding,
 			display: "flex",
-			border: `2px solid ${isFocused ? "#228be6" : "#ccc"}`,
+			border: `1px solid ${isFocused ? "#228be6" : "#ccc"}`,
 		},
 		unstyled: {
 			border: "none",
@@ -106,13 +106,9 @@ function Input(props) {
 	};
 
 	return (
-		<div
-			style={{ marginBottom: currentSize.marginBottom }}
-			tabIndex={0} // чтобы див мог получать фокус
-			onFocus={() => setIsFocused(true)}
-			onBlur={() => setIsFocused(false)}
-		>
+		<div style={{ marginBottom: currentSize.marginBottom }}>
 			<label
+				disabled={true}
 				htmlFor="id"
 				style={{
 					fontSize: "14px",
@@ -120,6 +116,7 @@ function Input(props) {
 					display: "block",
 					fontSize: currentSize.labelFontSize,
 					marginBottom: currentSize.marginBottom,
+					userSelect: "none",
 				}}
 			>
 				{label}
@@ -136,16 +133,23 @@ function Input(props) {
 						fontSize: currentSize.labelFontSize,
 						marginTop: 0,
 						marginBottom: currentSize.marginBottom,
+						userSelect: "none",
 					}}
 				>
 					{description}
 				</p>
 			)}
-			<div className="custom-input" style={combinedStyle}>
+			<div
+				className="custom-input"
+				style={combinedStyle}
+				tabIndex={0}
+				onFocus={() => setIsFocused(true)}
+				onBlur={() => setIsFocused(false)}
+			>
 				{icon ? (
 					icon
 				) : prefix ? (
-					<div>
+					<div style={{ userSelect: "none" }}>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="16"
